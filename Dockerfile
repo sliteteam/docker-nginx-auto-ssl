@@ -1,4 +1,4 @@
-FROM openresty/openresty:1.27.1.2-4-alpine-fat
+FROM openresty/openresty:1.29.2.3-alpine-fat
 
 # allowed domains should be lua match pattern
 ENV ALLOWED_DOMAINS='.*' \
