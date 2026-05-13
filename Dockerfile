@@ -17,8 +17,14 @@ ENV ALLOWED_DOMAINS='.*' \
     INCLUDE_HTTP_PING='false'
 
 # We create fallback ssl keys
+# The gcc wrapper neutralises the hardcoded -Werror in lua-resty-auto-ssl's
+# vendored sockproc Makefile, which newer Alpine GCC rejects on the K&R-style
+# `void proc_exit()` signal handler. Upstream sockproc has no fix.
 RUN apk --no-cache add bash openssl \
+    && printf '#!/bin/sh\nexec /usr/bin/gcc "$@" -Wno-error=incompatible-pointer-types\n' > /usr/local/bin/gcc \
+    && chmod +x /usr/local/bin/gcc \
     && /usr/local/openresty/luajit/bin/luarocks install lua-resty-auto-ssl $AUTO_SSL_VERSION \
+    && rm /usr/local/bin/gcc \
     && openssl req -new -newkey rsa:2048 -days 3650 -nodes -x509 \
     -subj '/CN=sni-support-required-for-valid-ssl' \
     -keyout /etc/ssl/resty-auto-ssl-fallback.key \
