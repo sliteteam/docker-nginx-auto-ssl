@@ -2,6 +2,7 @@ FROM openresty/openresty:1.29.2.3-alpine-fat
 
 # allowed domains should be lua match pattern
 ENV ALLOWED_DOMAINS='.*' \
+    BLOCKED_DOMAINS='' \
     AUTO_SSL_VERSION='0.13.1' \
     FORCE_HTTPS='true' \
     SITES='' \

@@ -72,6 +72,7 @@ Available configuration options:
  | Variable | Example | Description
  | --- | --- | ---|
  | ALLOWED_DOMAINS | `(www\|api).example.com`, `example.com`, `([a-z]+.)?example.com` | Regex pattern of allowed domains. Internally, we're using [ngx.re.match](https://github.com/openresty/lua-nginx-module#ngxrematch). By default we accept all domains |
+ | BLOCKED_DOMAINS | `sslip\.io$\|nip\.io$\|xip\.io$` | Regex pattern of domains to reject before they reach `ALLOWED_DOMAINS`. Useful for blocking wildcard-DNS services (sslip.io, nip.io, …) that point arbitrary subdomains at your IP and would otherwise burn through Let's Encrypt rate limits. Empty by default (no blocklist). |
  | DIFFIE_HELLMAN | `true` | Force regeneration of `dhparam.pem`. If not specified, default one is used. |
  | SITES | `db.com=localhost:5432; *.app.com=localhost:8080`, `_=localhost:8080` | Shortcut for defining multiple proxies, in form of `domain1=endpoint1; domain2=endpoint2`. Default template for proxy is [here](https://github.com/Valian/docker-nginx-auto-ssl/blob/master/snippets/server-proxy.conf). Name `_` means default server, just like in nginx configuration |
  | FORCE_HTTPS | `true`, `false` | If `true`, automatically adds location to `resty-server-http.conf` redirecting traffic from http to https. `true` by default. |
